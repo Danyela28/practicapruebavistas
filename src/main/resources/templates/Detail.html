@@ -1,0 +1,69 @@
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+    <body layout:fragment="body">
+        <div class="container mt-4">
+
+            <!-- Título -->
+            <h2 class="fw-bold text-uppercase text-center mb-4">Perfil del Empleado</h2>
+
+
+            <div class="card shadow-lg mb-4">
+                <div class="card-header bg-dark text-white text-center">
+                    <i class="bi bi-person-circle fs-3"></i>
+                    <span class="ms-2">Información del Empleado</span>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">Nombre</h6>
+                            <p th:text="|${empleado.nombre} ${empleado.apellidoPaterno} ${empleado.apellidoMaterno}|"></p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">Usuario</h6>
+                            <p th:text="${empleado.userName}"></p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">CURP</h6>
+                            <p th:text="${empleado.curp}"></p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">Fecha Nacimiento</h6>
+                            <p th:text="${empleado.fechaNacimiento}"></p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">Correo</h6>
+                            <p th:text="${empleado.correoEmpresa}"></p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="fw-bold">Celular</h6>
+                            <p th:text="${empleado.celular}"></p>
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Puesto</h6>
+                            <p th:text="${empleado.puesto.nombreP}"></p>
+                        </div>
+                        <div class="col-md-6">
+                            <h6 class="fw-bold">Empresa</h6>
+                            <p th:text="${empleado.empresa.nombreE}"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 col-6 mx-auto">
+                    <a class="btn btn-warning btn-lg fw-bold"
+                       th:href="@{/empleado/action/{IdEmpleado}(IdEmpleado=${empleado.idEmpleado})}">
+                        <i class="bi bi-pencil-square"></i> Editar Empleado
+                    </a>
+                </div>
+
+            </div>
+    </body>
+</html>

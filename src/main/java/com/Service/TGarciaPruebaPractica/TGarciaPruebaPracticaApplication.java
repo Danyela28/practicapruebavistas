@@ -1,0 +1,13 @@
+package com.Service.TGarciaPruebaPractica;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class TGarciaPruebaPracticaApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(TGarciaPruebaPracticaApplication.class, args);
+	}
+
+}
